@@ -542,3 +542,112 @@ h1 { font-size: clamp(1.85rem, 4vw, 3.7rem); }
  .record-summary{grid-template-columns:repeat(2,1fr)}
  .record-head{align-items:stretch;flex-direction:column}
 }
+
+
+/* ボタンの分かりやすさ：押せるものは明るい枠と下影、選択中は金色＋印で区別する */
+button:focus-visible, summary:focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
+.sound-button, .small-button {
+  border:2px solid #8fc3ee; background:linear-gradient(180deg,#2b639c,#1d4a78);
+  box-shadow:0 4px 0 #0a2444, 0 8px 16px rgba(0,0,0,.28);
+}
+.sound-button:hover, .small-button:hover { filter:brightness(1.14); }
+.sound-button:active, .small-button:active { transform:translateY(3px); box-shadow:0 1px 0 #0a2444; }
+.mode-card {
+  border:2px solid rgba(196,225,255,.62);
+  box-shadow:0 6px 0 rgba(2,10,24,.55), var(--shadow);
+}
+.mode-card:hover { border-color:#ffffff; filter:brightness(1.12); }
+.mode-card:active { transform:translateY(3px); box-shadow:0 2px 0 rgba(2,10,24,.55), var(--shadow); }
+.mode-card[aria-pressed="true"] {
+  border:3px solid var(--gold); filter:brightness(1.16);
+  box-shadow:0 0 0 3px rgba(255,212,92,.38), 0 6px 0 rgba(2,10,24,.55), var(--shadow);
+}
+.mode-card[aria-pressed="true"]::after {
+  content:"✓ えらんだ"; position:absolute; top:9px; right:10px; padding:3px 9px;
+  border-radius:999px; color:#14213d; background:var(--gold);
+  font-size:.72rem; font-weight:1000; line-height:1.25;
+}
+.practice-card::after, .weakness-card::after {
+  content:"▶ スタート"; position:absolute; top:10px; right:12px; padding:4px 10px;
+  border-radius:999px; color:#07352b; background:#7cf0b3;
+  font-size:.74rem; font-weight:1000; line-height:1.25;
+}
+.range-card {
+  border:2px solid #7fb0dc; background:linear-gradient(180deg,#26598f,#1a4069);
+  box-shadow:0 4px 0 #0a2444;
+}
+.range-card:hover { border-color:#ffffff; filter:brightness(1.14); }
+.range-card:active { transform:translateY(3px); box-shadow:0 1px 0 #0a2444; }
+.range-card[aria-pressed="true"] {
+  border:3px solid #fff0a8; padding:6px 8px; color:#14213d;
+  background:linear-gradient(180deg,#ffe585,#ffc842);
+  box-shadow:0 4px 0 #a8730f, 0 0 0 3px rgba(255,212,92,.32);
+}
+.range-card[aria-pressed="true"] .range-card-note { color:#6b4b08; }
+.range-card[aria-pressed="true"] .range-card-title::before { content:"✓ "; font-weight:1000; }
+.character {
+  border:2px solid rgba(196,225,255,.55); background:rgba(255,255,255,.14);
+  box-shadow:0 4px 0 rgba(2,10,24,.5);
+}
+.character:hover { border-color:#ffffff; filter:brightness(1.14); }
+.character:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(2,10,24,.5); }
+.character[aria-pressed="true"] {
+  border:3px solid var(--gold); background:rgba(255,212,92,.3);
+  box-shadow:0 0 0 3px rgba(255,212,92,.38), 0 4px 0 rgba(2,10,24,.5);
+}
+.character[aria-pressed="true"]::after {
+  content:"✓"; position:absolute; top:4px; right:4px; display:grid; place-items:center;
+  width:22px; height:22px; border-radius:50%; color:#14213d; background:var(--gold);
+  font-size:.82rem; font-weight:1000;
+}
+.character[aria-pressed="true"] span { color:#14213d; background:var(--gold); }
+.start-button {
+  border:3px solid #fff3b3; letter-spacing:.03em;
+  box-shadow:0 8px 0 #a8730f, 0 0 0 3px rgba(255,212,92,.3), 0 18px 30px rgba(0,0,0,.34);
+}
+.start-button:hover { filter:brightness(1.06); }
+.collection summary { background:linear-gradient(180deg,#1d4a78,#14365e); }
+.collection summary::after { content:"ひらく ▼"; color:#bfe0ff; font-size:.82rem; }
+.collection[open] summary::after { content:"とじる ▲"; }
+.primary {
+  border:3px solid #fff3b3; box-shadow:0 6px 0 #a8730f, 0 12px 22px rgba(0,0,0,.3);
+}
+.primary:hover { filter:brightness(1.06); }
+.primary:active { transform:translateY(4px); box-shadow:0 2px 0 #a8730f; }
+.secondary {
+  border:2px solid #8fc3ee; background:linear-gradient(180deg,#2b639c,#1d4a78);
+  box-shadow:0 5px 0 #0a2444, 0 10px 20px rgba(0,0,0,.28);
+}
+.secondary:hover { filter:brightness(1.14); }
+.secondary:active { transform:translateY(3px); box-shadow:0 1px 0 #0a2444; }
+.exit-button {
+  min-height:44px; border:2px solid #8fc3ee; background:linear-gradient(180deg,#2b639c,#1d4a78);
+  box-shadow:0 3px 0 #0a2444;
+}
+.exit-button:hover { filter:brightness(1.14); }
+.training-stop {
+  min-height:48px; border:2px solid #8fc3ee; background:linear-gradient(180deg,#2b639c,#1d4a78);
+  box-shadow:0 4px 0 #0a2444;
+}
+.training-stop:hover { background:linear-gradient(180deg,#3371ad,#225483); filter:brightness(1.08); }
+.training-start { border:2px solid #d8ffe9; }
+
+
+/* 次に打つキー：枠だけでなく、キー本体が金色に光って浮き上がる */
+.typing-key { position:relative; }
+.typing-key.next-key {
+  z-index:2; color:#2a1a00; font-size:1.08em;
+  background:radial-gradient(circle at 50% 28%, #fffbe0 0%, #ffe45c 42%, #ffb020 100%);
+  border:3px solid #ffffff; border-bottom-width:4px;
+  box-shadow:0 0 0 3px rgba(255,176,32,.85), 0 0 22px 8px rgba(255,190,40,.95), 0 8px 16px rgba(0,0,0,.4);
+  transform:translateY(-4px) scale(1.14);
+  animation:next-key-glow .75s ease-in-out infinite alternate;
+}
+.typing-key.next-key.finger-1 { border-color:#ffd9bd; box-shadow:0 0 0 3px #ff8a3d, 0 0 22px 8px rgba(255,138,61,.95), 0 8px 16px rgba(0,0,0,.4); }
+.typing-key.next-key.finger-2 { border-color:#d2ffe9; box-shadow:0 0 0 3px #22c47e, 0 0 22px 8px rgba(34,196,126,.95), 0 8px 16px rgba(0,0,0,.4); }
+.typing-key.next-key.finger-3 { border-color:#ffffff; box-shadow:0 0 0 3px #ff9d1c, 0 0 24px 9px rgba(255,176,32,1), 0 8px 16px rgba(0,0,0,.4); }
+.typing-key.next-key.finger-4 { border-color:#e6deff; box-shadow:0 0 0 3px #8a6cff, 0 0 22px 8px rgba(138,108,255,.95), 0 8px 16px rgba(0,0,0,.4); }
+@keyframes next-key-glow {
+  from { filter:brightness(1); }
+  to { filter:brightness(1.22); }
+}
