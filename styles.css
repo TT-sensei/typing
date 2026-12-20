@@ -651,3 +651,45 @@ button:focus-visible, summary:focus-visible { outline:3px solid var(--cyan); out
   from { filter:brightness(1); }
   to { filter:brightness(1.22); }
 }
+
+/* 苦手特訓：仲間を主人公と同じ大きさ・同じ足もとにそろえる（バトル画面と同じ立ち位置） */
+.training-player, .training-partner {
+  bottom:31%; width:clamp(205px,31vh,340px); height:clamp(205px,31vh,340px);
+}
+.training-player { left:7%; }
+.training-partner { right:7%; }
+.training-partner span { bottom:-18px; }
+
+@media (min-width: 700px) and (max-width: 1180px) and (orientation: landscape) {
+  .training-player, .training-partner {
+    bottom:29%; width:clamp(195px,29vh,300px); height:clamp(195px,29vh,300px);
+  }
+  .training-player { left:7%; }
+  .training-partner { right:7%; }
+  /* 開始メッセージが問題カードに重ならないよう、カードの下に出す */
+  .training-message { top:34%; }
+}
+
+@media (min-width: 600px) and (max-width: 900px) and (orientation: portrait) {
+  .training-player, .training-partner {
+    bottom:33%; width:clamp(190px,27vh,265px); height:clamp(190px,27vh,265px);
+  }
+  .training-player { left:1%; }
+  .training-partner { right:1%; }
+}
+
+@media (max-width: 780px) {
+  .training-player, .training-partner {
+    bottom:29%; width:clamp(150px,29vh,220px); height:clamp(150px,29vh,220px);
+  }
+  .training-player { left:1%; }
+  .training-partner { right:1%; }
+}
+
+@media (orientation: portrait) and (max-width: 600px) {
+  /* スマホ縦：キーボードの上に全身が見える大きさにする */
+  .training-player, .training-partner { width:104px; height:104px; bottom:15.5%; }
+  .training-player { left:2%; }
+  .training-partner { right:2%; }
+  .training-partner span { bottom:auto; top:-30px; font-size:.68rem; padding:3px 9px; }
+}
