@@ -50,15 +50,39 @@ export const KANA_RANGES = {
 };
 
 export const WORDS = [
-  {kana:'ねこ', level:'easy'}, {kana:'いぬ', level:'easy'}, {kana:'すし', level:'easy'}, {kana:'そら', level:'easy'},
-  {kana:'うみ', level:'easy'}, {kana:'やま', level:'easy'}, {kana:'かさ', level:'easy'}, {kana:'ほし', level:'easy'},
-  {kana:'みず', level:'easy'}, {kana:'くも', level:'easy'}, {kana:'はな', level:'easy'}, {kana:'たこ', level:'easy'},
-  {kana:'くるま', level:'normal'}, {kana:'たぬき', level:'normal'}, {kana:'でんしゃ', level:'normal'}, {kana:'さかな', level:'normal'},
-  {kana:'ともだち', level:'normal'}, {kana:'ひまわり', level:'normal'}, {kana:'かがみ', level:'normal'}, {kana:'じてんしゃ', level:'normal'},
-  {kana:'きつね', level:'normal'}, {kana:'しんぶん', level:'normal'}, {kana:'りんご', level:'normal'}, {kana:'にわとり', level:'normal'},
-  {kana:'きって', level:'hard'}, {kana:'がっこう', level:'hard'}, {kana:'きょうしつ', level:'hard'}, {kana:'しゃしん', level:'hard'},
-  {kana:'ざっし', level:'hard'}, {kana:'ちょきん', level:'hard'}, {kana:'りょこう', level:'hard'}, {kana:'きゅうしょく', level:'hard'},
-  {kana:'ちょうちょ', level:'hard'}, {kana:'はっぴょう', level:'hard'}, {kana:'しゅくだい', level:'hard'}, {kana:'じゃんけん', level:'hard'}
+  // やさしい（50語）
+  {kana:'ねこ', level:'easy', theme:'どうぶつ'}, {kana:'いぬ', level:'easy', theme:'どうぶつ'}, {kana:'すし', level:'easy', theme:'たべもの'}, {kana:'そら', level:'easy', theme:'しぜん'}, {kana:'うみ', level:'easy', theme:'しぜん'},
+  {kana:'やま', level:'easy', theme:'しぜん'}, {kana:'かさ', level:'easy', theme:'もの'}, {kana:'ほし', level:'easy', theme:'しぜん'}, {kana:'みず', level:'easy', theme:'しぜん'}, {kana:'くも', level:'easy', theme:'しぜん'},
+  {kana:'はな', level:'easy', theme:'しぜん'}, {kana:'たこ', level:'easy', theme:'どうぶつ'}, {kana:'あめ', level:'easy', theme:'しぜん'}, {kana:'ゆき', level:'easy', theme:'しぜん'}, {kana:'つき', level:'easy', theme:'しぜん'},
+  {kana:'かぜ', level:'easy', theme:'しぜん'}, {kana:'もり', level:'easy', theme:'しぜん'}, {kana:'かわ', level:'easy', theme:'しぜん'}, {kana:'さくら', level:'easy', theme:'しぜん'}, {kana:'いえ', level:'easy', theme:'まち'},
+  {kana:'まち', level:'easy', theme:'まち'}, {kana:'はし', level:'easy', theme:'まち'}, {kana:'へや', level:'easy', theme:'いえ'}, {kana:'いす', level:'easy', theme:'いえ'}, {kana:'ほん', level:'easy', theme:'がっこう'},
+  {kana:'かみ', level:'easy', theme:'がっこう'}, {kana:'くつ', level:'easy', theme:'もの'}, {kana:'ぼうし', level:'easy', theme:'もの'}, {kana:'てぶくろ', level:'easy', theme:'もの'}, {kana:'もも', level:'easy', theme:'たべもの'},
+  {kana:'なし', level:'easy', theme:'たべもの'}, {kana:'ぶどう', level:'easy', theme:'たべもの'}, {kana:'みかん', level:'easy', theme:'たべもの'}, {kana:'すいか', level:'easy', theme:'たべもの'}, {kana:'とまと', level:'easy', theme:'たべもの'},
+  {kana:'たまご', level:'easy', theme:'たべもの'}, {kana:'さとう', level:'easy', theme:'たべもの'}, {kana:'しお', level:'easy', theme:'たべもの'}, {kana:'うさぎ', level:'easy', theme:'どうぶつ'}, {kana:'かめ', level:'easy', theme:'どうぶつ'},
+  {kana:'とり', level:'easy', theme:'どうぶつ'}, {kana:'さる', level:'easy', theme:'どうぶつ'}, {kana:'くま', level:'easy', theme:'どうぶつ'}, {kana:'しか', level:'easy', theme:'どうぶつ'}, {kana:'うし', level:'easy', theme:'どうぶつ'},
+  {kana:'うま', level:'easy', theme:'どうぶつ'}, {kana:'ひつじ', level:'easy', theme:'どうぶつ'}, {kana:'ぶた', level:'easy', theme:'どうぶつ'}, {kana:'ねずみ', level:'easy', theme:'どうぶつ'}, {kana:'かえる', level:'easy', theme:'どうぶつ'},
+  // ふつう（50語）
+  {kana:'くるま', level:'normal', theme:'のりもの'}, {kana:'たぬき', level:'normal', theme:'どうぶつ'}, {kana:'でんしゃ', level:'normal', theme:'のりもの'}, {kana:'さかな', level:'normal', theme:'どうぶつ'}, {kana:'ともだち', level:'normal', theme:'がっこう'},
+  {kana:'ひまわり', level:'normal', theme:'しぜん'}, {kana:'かがみ', level:'normal', theme:'いえ'}, {kana:'じてんしゃ', level:'normal', theme:'のりもの'}, {kana:'きつね', level:'normal', theme:'どうぶつ'}, {kana:'しんぶん', level:'normal', theme:'もの'},
+  {kana:'りんご', level:'normal', theme:'たべもの'}, {kana:'にわとり', level:'normal', theme:'どうぶつ'}, {kana:'せんせい', level:'normal', theme:'がっこう'}, {kana:'がくせい', level:'normal', theme:'がっこう'}, {kana:'としょかん', level:'normal', theme:'がっこう'},
+  {kana:'たいいくかん', level:'normal', theme:'がっこう'}, {kana:'こうえん', level:'normal', theme:'まち'}, {kana:'ひこうき', level:'normal', theme:'のりもの'}, {kana:'ふね', level:'normal', theme:'のりもの'}, {kana:'ばす', level:'normal', theme:'のりもの'},
+  {kana:'いしゃ', level:'normal', theme:'しごと'}, {kana:'かんごし', level:'normal', theme:'しごと'}, {kana:'けいさつ', level:'normal', theme:'しごと'}, {kana:'あさごはん', level:'normal', theme:'たべもの'}, {kana:'ひるごはん', level:'normal', theme:'たべもの'},
+  {kana:'ばんごはん', level:'normal', theme:'たべもの'}, {kana:'おにぎり', level:'normal', theme:'たべもの'}, {kana:'やさい', level:'normal', theme:'たべもの'}, {kana:'くだもの', level:'normal', theme:'たべもの'}, {kana:'いちご', level:'normal', theme:'たべもの'},
+  {kana:'めろん', level:'normal', theme:'たべもの'}, {kana:'れもん', level:'normal', theme:'たべもの'}, {kana:'きゅうり', level:'normal', theme:'たべもの'}, {kana:'とうもろこし', level:'normal', theme:'たべもの'}, {kana:'かぼちゃ', level:'normal', theme:'たべもの'},
+  {kana:'じゃがいも', level:'normal', theme:'たべもの'}, {kana:'たまねぎ', level:'normal', theme:'たべもの'}, {kana:'ほうれんそう', level:'normal', theme:'たべもの'}, {kana:'きのこ', level:'normal', theme:'たべもの'}, {kana:'たけのこ', level:'normal', theme:'たべもの'},
+  {kana:'あたま', level:'normal', theme:'からだ'}, {kana:'かお', level:'normal', theme:'からだ'}, {kana:'みみ', level:'normal', theme:'からだ'}, {kana:'くち', level:'normal', theme:'からだ'}, {kana:'あし', level:'normal', theme:'からだ'},
+  {kana:'ゆび', level:'normal', theme:'からだ'}, {kana:'かた', level:'normal', theme:'からだ'}, {kana:'せなか', level:'normal', theme:'からだ'}, {kana:'おなか', level:'normal', theme:'からだ'}, {kana:'こころ', level:'normal', theme:'からだ'},
+  // むずかしい（50語：促音・拗音・長音・ん）
+  {kana:'きって', level:'hard', theme:'もの'}, {kana:'がっこう', level:'hard', theme:'がっこう'}, {kana:'きょうしつ', level:'hard', theme:'がっこう'}, {kana:'しゃしん', level:'hard', theme:'もの'}, {kana:'ざっし', level:'hard', theme:'もの'},
+  {kana:'ちょきん', level:'hard', theme:'もの'}, {kana:'りょこう', level:'hard', theme:'まち'}, {kana:'きゅうしょく', level:'hard', theme:'がっこう'}, {kana:'ちょうちょ', level:'hard', theme:'どうぶつ'}, {kana:'はっぴょう', level:'hard', theme:'がっこう'},
+  {kana:'しゅくだい', level:'hard', theme:'がっこう'}, {kana:'じゃんけん', level:'hard', theme:'あそび'}, {kana:'きっぷ', level:'hard', theme:'のりもの'}, {kana:'いっしょ', level:'hard', theme:'ことば'}, {kana:'しっかり', level:'hard', theme:'ことば'},
+  {kana:'びっくり', level:'hard', theme:'ことば'}, {kana:'ずっと', level:'hard', theme:'ことば'}, {kana:'もっと', level:'hard', theme:'ことば'}, {kana:'やっぱり', level:'hard', theme:'ことば'}, {kana:'がっき', level:'hard', theme:'おんがく'},
+  {kana:'にっぽん', level:'hard', theme:'ちめい'}, {kana:'ほっかいどう', level:'hard', theme:'ちめい'}, {kana:'とうきょう', level:'hard', theme:'ちめい'}, {kana:'きょうと', level:'hard', theme:'ちめい'}, {kana:'おおさか', level:'hard', theme:'ちめい'},
+  {kana:'さっぽろ', level:'hard', theme:'ちめい'}, {kana:'おきなわ', level:'hard', theme:'ちめい'}, {kana:'らーめん', level:'hard', theme:'たべもの'}, {kana:'かれー', level:'hard', theme:'たべもの'}, {kana:'こーひー', level:'hard', theme:'たべもの'},
+  {kana:'けーき', level:'hard', theme:'たべもの'}, {kana:'じゅーす', level:'hard', theme:'たべもの'}, {kana:'ちーず', level:'hard', theme:'たべもの'}, {kana:'ばたー', level:'hard', theme:'たべもの'}, {kana:'よーぐると', level:'hard', theme:'たべもの'},
+  {kana:'ちょこれーと', level:'hard', theme:'たべもの'}, {kana:'しょうがっこう', level:'hard', theme:'がっこう'}, {kana:'ちゅうがっこう', level:'hard', theme:'がっこう'}, {kana:'きょうかしょ', level:'hard', theme:'がっこう'}, {kana:'おんがく', level:'hard', theme:'がっこう'},
+  {kana:'たいいく', level:'hard', theme:'がっこう'}, {kana:'どうとく', level:'hard', theme:'がっこう'}, {kana:'とんぼ', level:'hard', theme:'どうぶつ'}, {kana:'てんとうむし', level:'hard', theme:'どうぶつ'}, {kana:'かまきり', level:'hard', theme:'どうぶつ'},
+  {kana:'くわがた', level:'hard', theme:'どうぶつ'}, {kana:'かぶとむし', level:'hard', theme:'どうぶつ'}, {kana:'ほたる', level:'hard', theme:'どうぶつ'}, {kana:'ふくろう', level:'hard', theme:'どうぶつ'}, {kana:'ぺんぎん', level:'hard', theme:'どうぶつ'},
 ];
 
 const BADGE_IMAGES = [

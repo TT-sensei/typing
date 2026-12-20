@@ -6,12 +6,12 @@ const defaults=()=>({
   bests:{kana:{score:0,maxCombo:0,accuracy:0},word:{score:0,maxCombo:0,accuracy:0},master:{score:0,maxCombo:0,accuracy:0},grandmaster:{score:0,maxCombo:0,accuracy:0}},
   totals:{plays:0,totalKeys:0,mistypes:0,hints:0,retryClear:0,sokuon:0,youon:0,records:0,noDamage:0},
   modePlays:{kana:0,word:0,master:0,grandmaster:0},
-  romajiStats:{}, reviewQueue:[], mastered:{}, badges:[]
+  romajiStats:{}, reviewQueue:[], mastered:{}, badges:[], beginnerProgress:{lesson:0,step:0,completed:[],updatedAt:0}
 });
 
 function merge(saved) {
   const base=defaults();
-  return {...base,...saved,bests:{...base.bests,...saved?.bests},totals:{...base.totals,...saved?.totals},modePlays:{...base.modePlays,...saved?.modePlays}};
+  return {...base,...saved,bests:{...base.bests,...saved?.bests},totals:{...base.totals,...saved?.totals},modePlays:{...base.modePlays,...saved?.modePlays},beginnerProgress:{...base.beginnerProgress,...saved?.beginnerProgress,completed:Array.isArray(saved?.beginnerProgress?.completed)?saved.beginnerProgress.completed:[]}};
 }
 
 export const Storage={

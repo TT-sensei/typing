@@ -473,3 +473,72 @@ h1 { font-size: clamp(1.85rem, 4vw, 3.7rem); }
   .practice-card .mode-label, .weakness-card .mode-label { font-size:1.15rem; }
   .practice-card .mode-desc, .weakness-card .mode-desc { font-size:.82rem; line-height:1.5; }
 }
+
+
+/* C案：入口を1画面に収め、上達の道すじと学習記録を見える化 */
+.start-screen{padding:14px clamp(12px,2vw,24px)}
+.hero{min-height:104px;padding:16px clamp(18px,3vw,34px);border-radius:22px}
+.hero h1{font-size:clamp(1.7rem,3.2vw,2.7rem);line-height:1.05}
+.hero h1 br{display:none}
+.hero p{margin-top:7px;font-size:.92rem}
+.hero-art{width:min(390px,42%);bottom:-24%}
+.toolbar{margin:8px 2px}
+.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.sound-button{min-height:38px;padding:6px 13px}
+.roadmap{display:flex;align-items:center;gap:6px;margin:2px 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:16px;background:rgba(6,24,54,.72);overflow-x:auto}
+.road-step{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted);font-weight:900;font-size:.86rem}
+.road-step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.1);color:white;font-size:.78rem}
+.road-step.done{color:#bdfbe0}.road-step.done b{background:#23866a}
+.road-step.next{color:var(--gold)}.road-step.next b{background:var(--gold);color:#14213d}
+.road-step small{padding:2px 6px;border-radius:999px;background:rgba(255,212,92,.16);color:var(--gold);font-size:.68rem}
+.road-arrow{color:rgba(255,255,255,.35);font-weight:900}
+.practice-card,.weakness-card{padding:12px 16px}
+.practice-card .mode-label,.weakness-card .mode-label{font-size:1.25rem}
+.practice-card .mode-desc,.weakness-card .mode-desc{margin-top:4px;font-size:.86rem;line-height:1.4}
+.practice-card .best,.weakness-card .best{margin-top:6px}
+.battle-section-label{margin:10px 2px 7px}
+.battle-grid .mode-card{padding:12px 14px}
+.battle-grid .mode-label{font-size:clamp(1.05rem,1.7vw,1.35rem)}
+.battle-grid .mode-desc{font-size:.82rem;line-height:1.35}
+.battle-grid .best{margin-top:6px;font-size:.78rem}
+.setup-panel{margin-top:10px;padding:12px 16px}
+.setup-row{gap:16px}
+.section-label{margin-bottom:6px;font-size:.86rem}
+.character{height:78px}
+.character img{height:56px}
+.character span{font-size:.68rem}
+.range-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.range-card{min-height:42px;padding:7px 9px;font-size:.86rem}
+.range-card[aria-pressed="true"]{padding:6px 8px}
+.start-button{min-height:52px;margin-top:10px;font-size:1.18rem}
+.collection{margin-top:10px}
+.collection summary{padding:11px 16px}
+.result-actions{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.score-unit{font-size:1.1rem;margin-left:8px;color:var(--muted)}
+.weak-result p{margin:6px 0 0;color:var(--muted);font-weight:800}
+.record-screen{min-height:100svh;padding:18px;background:linear-gradient(rgba(6,20,45,.72),#07162f),url("https://tt-sensei.github.io/navi-character-/assets/web/fantasy/backgrounds/town.webp") center/cover}
+.record-card{width:min(980px,100%);margin:auto;border:1px solid var(--line);border-radius:26px;background:rgba(6,24,54,.94);box-shadow:var(--shadow);padding:clamp(18px,3vw,34px)}
+.record-head{display:flex;align-items:start;justify-content:space-between;gap:14px}
+.record-head h2{margin:0;font-size:clamp(1.8rem,4vw,2.7rem)}
+.record-back{min-height:44px;padding:8px 16px}
+.record-card h3{margin:22px 0 10px;color:var(--cyan)}
+.record-summary{grid-template-columns:repeat(3,1fr);margin-top:16px}
+.record-modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.record-mode{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);font-weight:800;color:var(--muted)}
+.record-mode b{color:white;margin-right:auto}
+.weak-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.weak-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,118,139,.1);color:var(--muted);font-weight:800}
+.weak-item b{color:white;font-size:1.15rem;min-width:3.5em}
+.record-empty,.mastered-list{color:var(--muted);font-weight:800;line-height:1.7}
+.record-actions{margin-top:22px}
+@media (max-width:900px){
+ .practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .range-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .record-modes,.weak-list{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+ .hero{min-height:112px}
+ .practice-grid{grid-template-columns:1fr}
+ .record-summary{grid-template-columns:repeat(2,1fr)}
+ .record-head{align-items:stretch;flex-direction:column}
+}

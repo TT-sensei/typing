@@ -83,7 +83,7 @@ h1{color:#fff5d8;text-shadow:0 3px 18px #0008}.sub{color:#d1def4}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="brand-mark">✦</span> NAVI FANTASY <span class="tag">｜ 冒険者のタイピング修行</span></div><span class="tag">時間制限なし・何度でも練習</span></header>
+<header><div class="brand"><span class="brand-mark">✦</span> NAVI FANTASY <span class="tag">｜ 冒険者のタイピング修行</span></div><span class="tag">時間制限なし・何度でも練習</span> <a class="tag" href="../" style="color:#ffdf78;font-weight:900">バトルへもどる</a></header>
 <main>
 <section class="intro"><div class="intro-copy"><div class="eyebrow">ADVENTURER TRAINING • 01</div><h1>冒険者のタイピング修行</h1><p class="sub">冒険に出る前に、仲間といっしょにキーボードの使い方を覚えよう。あわてなくて大丈夫。</p><div class="quest-note"><span>QUEST</span> ホームポジションの力を身につけよう</div></div><div class="intro-hero" aria-label="魔導士のかい"><img src="https://tt-sensei.github.io/navi-character-/assets/web/fantasy/kai-mage.webp" alt="魔導士のかい"><div class="speech">まずは指の置き場所から！</div></div></section>
 <nav class="steps" id="steps" aria-label="練習ステップ"></nav>
@@ -114,23 +114,41 @@ const lessons=[
 {title:'母音を打ってみよう',copy:'ローマ字入力でよく使う母音を練習しよう。画面の文字を見て、対応するキーを押そう。',target:'「あ」を打とう',status:'A を押してね。',keys:['A','I','U','E','O'],mode:'vowels',notice:'この練習では A・I・U・E・O のキーを使うよ。ローマ字入力の基本になる文字だよ。',short:'母音を打とう'}
 ];
 let lessonIndex=0,stepIndex=0,hint=false;
+const SAVE_KEY='romajiTypingBattle.v1';
+function loadProgress(){
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(SAVE_KEY))||{}}catch{}
+  const bp=saved.beginnerProgress||{};
+  const params=new URLSearchParams(location.search);
+  lessonIndex=Math.min(lessons.length-1,Math.max(0,Number(params.get('lesson')??bp.lesson??0)||0));
+  stepIndex=Math.max(0,Number(params.get('step')??bp.step??0)||0);
+  return Array.isArray(bp.completed)?bp.completed:[];
+}
+let completedLessons=loadProgress();
+function saveProgress(){
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(SAVE_KEY))||{}}catch{}
+  saved.beginnerProgress={lesson:lessonIndex,step:stepIndex,completed:[...new Set(completedLessons)].sort((a,b)=>a-b),updatedAt:Date.now()};
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(saved))}catch{}
+}
 const keyboard=document.getElementById('keyboard');
 const steps=document.getElementById('steps');
-lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='step';b.dataset.lesson=i;b.setAttribute('aria-current',String(i===0));b.innerHTML='<small>STEP '+(i+1)+'</small><strong></strong>';b.querySelector('strong').textContent=l.short||l.finger+'の練習';b.addEventListener('click',()=>{lessonIndex=i;stepIndex=0;hint=false;render()});steps.appendChild(b)});
+lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='step';b.dataset.lesson=i;b.setAttribute('aria-current',String(i===0));b.innerHTML='<small>STEP '+(i+1)+'</small><strong></strong>';b.querySelector('strong').textContent=l.short||l.finger+'の練習';b.addEventListener('click',()=>{lessonIndex=i;stepIndex=0;hint=false;saveProgress();render()});steps.appendChild(b)});
 const keyEls=new Map();
 rows.forEach((row,ri)=>{const el=document.createElement('div');el.className='key-row';row.forEach(o=>{const b=document.createElement('div');b.className='key finger-'+o.f+(o.h?' home':'');b.dataset.key=o.k;b.textContent=o.k;if(o.k==='F'||o.k==='J'){b.title='人差し指・突起の目印';b.classList.add('anchor')}el.appendChild(b);keyEls.set(o.k,b)});keyboard.appendChild(el)});
 const bottom=document.createElement('div');bottom.className='key-row';const space=document.createElement('div');space.className='key space finger-5';space.textContent='スペース（親指）';bottom.appendChild(space);keyboard.appendChild(bottom);
 const $=id=>document.getElementById(id);
 function expected(){const l=lessons[lessonIndex];return l.keys[Math.min(stepIndex,l.keys.length-1)]}
 function render(){
+stepIndex=Math.min(stepIndex,lessons[lessonIndex].keys.length-1);saveProgress();
 const l=lessons[lessonIndex];document.querySelectorAll('.step').forEach((b,i)=>b.setAttribute('aria-current',String(i===lessonIndex)));
-$('lessonNumber').textContent=lessonIndex+1;$('lessonTitle').textContent=l.title;$('lessonCopy').textContent=l.copy;$('notice').textContent=l.notice;
+$('lessonNumber').textContent=lessonIndex+1;$('lessonTitle').textContent=l.title;$('lessonCopy').textContent=l.copy;$('notice').textContent=l.notice+'（進み具合はこの端末に保存されるよ）';
 keyEls.forEach(k=>k.classList.remove('active','done'));
 if(l.mode==='place'){space.classList.add('active');$('target').textContent=l.target;$('status').textContent=hint?'人差し指は F と J。ほかの指は A・S・D と K・L・; に置くよ。':l.status;$('nextButton').textContent='置けた！ 次へ'}
 else{l.keys.slice(0,stepIndex).forEach(k=>keyEls.get(k)?.classList.add('done'));const k=expected();keyEls.get(k)?.classList.add('active');$('target').textContent=l.mode==='vowels'?['「あ」','「い」','「う」','「え」','「お」'][stepIndex]+' を打とう':l.mode==='finger'?l.finger+'で '+k+' を押そう':k+' を押そう';$('status').textContent=hint?(l.mode==='finger'?'左右交互に、金色の枠がついているキーを押そう。打ったら指をホームポジションに戻してね。':'金色の枠がついているキーを押してね。押したら、指をホームポジションに戻そう。'):(l.mode==='vowels'?k+' を押してね。':l.mode==='finger'?(stepIndex%2===0?'左手':'右手')+'で '+k+' を押してね。':'キーボードで '+k+' を押してね。');$('nextButton').textContent=stepIndex===l.keys.length-1?'この練習を終える':'次のキーへ';}
 $('hintButton').textContent=hint?'ヒントを閉じる':'ヒント';
 }
-function next(){const l=lessons[lessonIndex];if(l.mode==='place'){lessonIndex++;stepIndex=0;hint=false;render();return}if(stepIndex<l.keys.length-1){stepIndex++;hint=false;render();return}if(lessonIndex<lessons.length-1){lessonIndex++;stepIndex=0;hint=false;render();return}$('target').textContent='練習できたね！';$('status').textContent='すべての練習はおしまい。もう一度練習してもいいよ。';$('nextButton').textContent='最初から';$('nextButton').onclick=()=>{lessonIndex=0;stepIndex=0;hint=false;$('nextButton').onclick=next;render()};}
+function next(){const l=lessons[lessonIndex];if(l.mode==='place'){completedLessons.push(lessonIndex);lessonIndex++;stepIndex=0;hint=false;saveProgress();render();return}if(stepIndex<l.keys.length-1){stepIndex++;hint=false;saveProgress();render();return}completedLessons.push(lessonIndex);if(lessonIndex<lessons.length-1){lessonIndex++;stepIndex=0;hint=false;saveProgress();render();return}saveProgress();$('target').textContent='練習できたね！';$('status').textContent='すべての練習はおしまい。もう一度練習してもいいよ。';$('nextButton').textContent='最初から';$('nextButton').onclick=()=>{lessonIndex=0;stepIndex=0;hint=false;saveProgress();$('nextButton').onclick=next;render()};}
 $('nextButton').addEventListener('click',next);
 $('hintButton').addEventListener('click',()=>{hint=!hint;render()});
 window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.isComposing)return;const l=lessons[lessonIndex];if(e.code==='Space'&&l.mode==='place'){e.preventDefault();next();return}const k=e.key.length===1?e.key.toUpperCase():e.key;if(!keyEls.has(k))return;e.preventDefault();if(l.mode==='place'){if(k==='F'||k==='J'){$('status').textContent='そう！ '+k+' は人差し指の目印だよ。両方の突起を確かめたら、スペースキーを押して次へ！';keyEls.get(k)?.classList.add('done')}return}if(k===expected()){keyEls.get(k)?.classList.add('done');$('status').textContent='いいね！ 指を元の位置に戻そう。';setTimeout(()=>{if(expected()===k)next()},350)}else{$('status').textContent='おしい！ 金色の枠がついているキーを探して、もう一度。'}});

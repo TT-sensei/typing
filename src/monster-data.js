@@ -1,4 +1,4 @@
-// navi-character- catalog.json から実在確認して生成（全180体）
+// navi-character- catalog.json から実在確認して生成（グループ1〜3＋5、全224体）
 export const MONSTER_POOLS = {
   "1": {
     "zako": [
@@ -203,6 +203,57 @@ export const MONSTER_POOLS = {
       "gloomthorn-forest-titan",
       "phantom-lantern-dragon"
     ]
+  },
+  "5": {
+    "zako": [
+      "hitomoshiro",
+      "feather-nova",
+      "youganga",
+      "hanabit",
+      "higamba",
+      "fuigon",
+      "rousokuru",
+      "takibin",
+      "kumofuwa",
+      "tatsumakin",
+      "kazagurun",
+      "orihiko",
+      "soyoribbon",
+      "hanepen",
+      "shabol",
+      "fuuringo",
+      "houkiboshi",
+      "inkron",
+      "kuronowa",
+      "kasaneko",
+      "mirajun",
+      "yumekuira",
+    ],
+    "evolved": [
+      "hitomoshiro-evolved",
+      "feather-nova-evolved",
+      "youganga-evolved",
+      "hanabit-evolved",
+      "higamba-evolved",
+      "fuigon-evolved",
+      "rousokuru-evolved",
+      "takibin-evolved",
+      "kumofuwa-evolved",
+      "tatsumakin-evolved",
+      "kazagurun-evolved",
+      "orihiko-evolved",
+      "soyoribbon-evolved",
+      "hanepen-evolved",
+      "shabol-evolved",
+      "fuuringo-evolved",
+      "houkiboshi-evolved",
+      "inkron-evolved",
+      "kuronowa-evolved",
+      "kasaneko-evolved",
+      "mirajun-evolved",
+      "yumekuira-evolved",
+    ],
+    "boss": []
   }
 };
 
